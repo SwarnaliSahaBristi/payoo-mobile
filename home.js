@@ -70,6 +70,12 @@ document
     const accountNumber = document.getElementById("add-account-number").value;
 
     const addAmount = getInputValueNumber("add-amount");
+
+    if(addAmount<=0){
+      alert("Invalid Amount")
+      return
+    }
+
     const pin = getInputValueNumber("add-pin");
 
     const availableBalance = getInnerText("available-balance");
@@ -101,15 +107,16 @@ document
       .getElementById("transaction-button")
       .addEventListener("click", function () {
         const transactionContainer = document.getElementById(
-          "transaction-container"
-        );
+          "transaction-container");
+          transactionContainer.innerHTML = ""
+        
 
         transactionContainer.innerText = "";
 
         for (const data of transactionData) {
           const div = document.createElement("div");
           div.innerHTML = `
-        <div class="bg-white rounded-xl p-3 flex justify-between items-center">
+        <div class="bg-white rounded-xl p-3 flex justify-between items-center mt-3">
             <div class="flex items-center">
               <div class="border-2 p-3 rounded-full border-white bg-gray-200">
                 <img src="./assets/wallet1.png" class="mx-auto" alt="" />
@@ -139,6 +146,11 @@ document.getElementById("cashout-btn").addEventListener("click", function (e) {
 
   const availableBalance = getInnerText("available-balance");
 
+  if(amount<= 0 || amount>availableBalance){
+    alert("Invalid Amount")
+    return;
+  }
+
   console.log(amount, availableBalance);
 
   if (agentNumber.length < 11) {
@@ -149,6 +161,13 @@ document.getElementById("cashout-btn").addEventListener("click", function (e) {
   const totalNewAvailableBalance = availableBalance - amount;
 
   setInnerText(totalNewAvailableBalance);
+
+  const data = {
+      name: "Cash Out",
+      date: new Date().toLocaleTimeString(),
+    };
+
+    transactionData.push(data);
 });
 
 // toggling feature
